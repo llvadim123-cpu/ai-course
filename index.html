@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -17,17 +17,15 @@
     font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
   }
 
-  /* СТРАНИЦА PDF */
   .page {
     width: 800px;
     min-height: 1000px;
-    background: #ffffff;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    background: #faf9ff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
     padding: 70px 80px 60px;
     position: relative;
   }
 
-  /* КОЛОНТИТУЛЫ */
   .page::before {
     content: 'Глава 1. Вводный фундамент';
     position: absolute;
@@ -35,7 +33,7 @@
     left: 80px;
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-size: 0.7rem;
-    color: #8b9bb4;
+    color: #a5b4c9;
     text-transform: uppercase;
     letter-spacing: 1.5px;
   }
@@ -46,15 +44,14 @@
     right: 80px;
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-size: 0.7rem;
-    color: #8b9bb4;
+    color: #a5b4c9;
   }
 
-  /* ЗАГОЛОВКИ */
   h1 {
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-weight: 700;
     font-size: 1.8rem;
-    color: #1a2b3c;
+    color: #0f172a;
     margin-top: 30px;
     margin-bottom: 12px;
     letter-spacing: -0.3px;
@@ -63,7 +60,7 @@
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-weight: 600;
     font-size: 1.25rem;
-    color: #1a2b3c;
+    color: #0f172a;
     margin-top: 32px;
     margin-bottom: 10px;
   }
@@ -71,32 +68,31 @@
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-weight: 600;
     font-size: 1rem;
-    color: #2d4a6e;
+    color: #4c1d95;
     margin-top: 24px;
     margin-bottom: 8px;
   }
 
-  /* ТЕКСТ */
   p {
     font-size: 0.92rem;
     line-height: 1.75;
-    color: #2d3a4a;
+    color: #1e293b;
     margin-bottom: 14px;
   }
 
-  /* ПЛАШКА МОДЕЛИ */
+  /* ПЛАШКИ МОДЕЛЕЙ */
   .model-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #f0f4f8;
-    border: 1px solid #d0dce8;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
     border-radius: 5px;
     padding: 3px 10px 3px 7px;
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-size: 0.78rem;
     font-weight: 600;
-    color: #2d4a6e;
+    color: #4c1d95;
     white-space: nowrap;
   }
   .model-badge .dot {
@@ -105,16 +101,15 @@
     border-radius: 50%;
     display: inline-block;
   }
-  .dot.deepseek { background: #4a90d9; }
-  .dot.cursor { background: #7c5ce7; }
-  .dot.perplexity { background: #e07b39; }
-  .dot.claude { background: #d4754b; }
+  .dot.deepseek { background: #7c3aed; }
+  .dot.cursor { background: #a78bfa; }
+  .dot.perplexity { background: #8b5cf6; }
+  .dot.claude { background: #c4b5fd; }
 
-  /* ВЕРСИЯ */
   .version-tag {
     display: inline-block;
-    background: #e8ecf1;
-    color: #5a6f85;
+    background: #ede9fe;
+    color: #6d28d9;
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-size: 0.68rem;
     padding: 2px 7px;
@@ -124,8 +119,8 @@
 
   /* ПРИМЕР */
   .example-block {
-    background: #f7f9fb;
-    border-left: 4px solid #e07b39;
+    background: #f5f3ff;
+    border-left: 4px solid #7c3aed;
     padding: 16px 20px;
     margin: 20px 0;
     border-radius: 0 6px 6px 0;
@@ -136,26 +131,20 @@
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    color: #e07b39;
+    color: #7c3aed;
     margin-bottom: 6px;
   }
-  .example-block p {
-    margin-bottom: 0;
-  }
+  .example-block p { margin-bottom: 0; }
 
   /* ВАЖНАЯ МЫСЛЬ */
   .insight {
-    border-left: 4px solid #2d4a6e;
+    border-left: 4px solid #0f172a;
     padding: 14px 18px;
     margin: 22px 0;
-    background: #f4f7fa;
+    background: #f5f3ff;
     border-radius: 0 6px 6px 0;
   }
-  .insight p {
-    font-weight: 600;
-    color: #1a2b3c;
-    margin-bottom: 0;
-  }
+  .insight p { font-weight: 600; color: #0f172a; margin-bottom: 0; }
 
   /* ТАБЛИЦА */
   table {
@@ -165,7 +154,7 @@
     font-size: 0.82rem;
   }
   thead th {
-    background: #1a2b3c;
+    background: #0f172a;
     color: #ffffff;
     font-family: 'PT Sans', 'Arial', sans-serif;
     font-weight: 600;
@@ -177,9 +166,9 @@
   thead th:last-child { border-radius: 0 5px 0 0; }
   tbody td {
     padding: 10px 14px;
-    border-bottom: 1px solid #e0e6ed;
+    border-bottom: 1px solid #e8e4f0;
   }
-  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody tr:nth-child(even) { background: #f8f7ff; }
 
   /* ЧЕК-ЛИСТ */
   .checklist {
@@ -191,7 +180,7 @@
     padding: 8px 0 8px 28px;
     position: relative;
     font-size: 0.88rem;
-    color: #2d3a4a;
+    color: #1e293b;
   }
   .checklist li::before {
     content: '';
@@ -200,21 +189,124 @@
     top: 10px;
     width: 16px;
     height: 16px;
-    border: 2px solid #c0cdd8;
+    border: 2px solid #c4b5fd;
     border-radius: 3px;
   }
 
   /* ПРАКТИЧЕСКОЕ ЗАДАНИЕ */
   .practice {
-    background: #f0f4f8;
+    background: #f5f3ff;
     border-radius: 8px;
     padding: 20px 24px;
     margin-top: 30px;
   }
-  .practice h3 {
-    margin-top: 0;
-    color: #1a2b3c;
+  .practice h3 { margin-top: 0; color: #0f172a; }
+
+  /* КНОПКИ */
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0;
   }
+  .btn {
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: #7c3aed; color: #fff; }
+  .btn-primary:hover { background: #6d28d9; }
+  .btn-secondary { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .btn-secondary:hover { background: #ddd6fe; }
+  .btn-accent { background: #0f172a; color: #fff; }
+  .btn-accent:hover { background: #1e293b; }
+  .btn-outline { background: transparent; color: #7c3aed; border: 2px solid #7c3aed; }
+  .btn-outline:hover { background: #f5f3ff; }
+
+  /* ГРАФИК */
+  .chart-container {
+    margin: 24px 0;
+    background: #f8f7ff;
+    border-radius: 8px;
+    padding: 20px 24px;
+    border: 1px solid #e8e4f0;
+  }
+  .chart-title {
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bar-label {
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-size: 0.75rem;
+    color: #1e293b;
+    min-width: 120px;
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    height: 22px;
+    background: #ede9fe;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-size: 0.7rem;
+    color: #fff;
+    font-weight: 600;
+  }
+  .bar-fill.purple { background: #7c3aed; }
+  .bar-fill.lavender { background: #a78bfa; }
+  .bar-fill.navy { background: #0f172a; }
+  .bar-fill.light { background: #c4b5fd; color: #4c1d95; }
+
+  /* КРУГОВОЙ ГРАФИК */
+  .pie-chart {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .pie-visual {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #7c3aed 0deg 144deg,
+      #a78bfa 144deg 234deg,
+      #c4b5fd 234deg 306deg,
+      #0f172a 306deg 360deg
+    );
+  }
+  .pie-legend { font-family: 'PT Sans', 'Arial', sans-serif; font-size: 0.78rem; }
+  .pie-legend div { margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .pie-legend .swatch {
+    width: 10px; height: 10px; border-radius: 2px; display: inline-block;
+  }
+  .swatch.purple { background: #7c3aed; }
+  .swatch.lavender { background: #a78bfa; }
+  .swatch.light { background: #c4b5fd; }
+  .swatch.navy { background: #0f172a; }
 </style>
 </head>
 <body>
@@ -231,13 +323,41 @@
 
   <p>Современный ИИ, который мы используем в работе — это <strong>генеративный ИИ</strong>. Он не просто классифицирует данные, а создаёт новое: пишет письма, генерирует картинки, собирает отчёты, переводит видео с одного языка на другой.</p>
 
-  <h2>ИИ в работе маркетолога</h2>
+  <!-- КНОПКИ -->
+  <div class="btn-group">
+    <button class="btn btn-primary">🚀 Начать работу с ИИ</button>
+    <button class="btn btn-secondary">📘 Скачать шпаргалку</button>
+    <button class="btn btn-outline">💬 Задать вопрос</button>
+  </div>
 
-  <p>Вот как я использую генеративный ИИ в своих ежедневных задачах:</p>
+  <h2>ИИ в работе маркетолога</h2>
 
   <div class="example-block">
     <div class="example-label">📋 Пример из практики</div>
     <p>Мне нужно подготовить аналитику по рынку для клиента. Я открываю <span class="model-badge"><span class="dot deepseek"></span> DeepSeek</span> <span class="version-tag">май 2026</span>, загружаю несколько PDF с исследованиями и прошу сделать сводку с выводами. Затем иду в <span class="model-badge"><span class="dot perplexity"></span> Perplexity</span> <span class="version-tag">май 2026</span> и проверяю ключевые цифры через поиск с источниками. На выходе — отчёт, на который ушло 40 минут вместо 4 часов.</p>
+  </div>
+
+  <!-- ГРАФИК -->
+  <div class="chart-container">
+    <div class="chart-title">📊 Экономия времени при использовании ИИ (часов на задачу)</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Аналитика рынка</div>
+        <div class="bar-track"><div class="bar-fill purple" style="width:82%;">3,3 ч экономии</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Копирайтинг</div>
+        <div class="bar-track"><div class="bar-fill lavender" style="width:70%;">2,8 ч</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Подготовка отчётов</div>
+        <div class="bar-track"><div class="bar-fill navy" style="width:90%;">3,6 ч</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Дизайн-макеты</div>
+        <div class="bar-track"><div class="bar-fill light" style="width:55%;">2,2 ч</div></div>
+      </div>
+    </div>
   </div>
 
   <h2>Где ИИ уже работает прямо сейчас</h2>
@@ -279,7 +399,19 @@
     </tbody>
   </table>
 
-  <p>Главное, что я понял за время работы с ИИ: это не замена специалисту, а <strong>инструмент усиления</strong>. Он берёт на себя рутину и ускоряет процессы, но стратегию, ответственность и финальные решения оставляю за собой.</p>
+  <!-- КРУГОВОЙ ГРАФИК -->
+  <div class="chart-container">
+    <div class="chart-title">🍩 Мой личный стек ИИ-инструментов (доля использования)</div>
+    <div class="pie-chart">
+      <div class="pie-visual"></div>
+      <div class="pie-legend">
+        <div><span class="swatch purple"></span> DeepSeek — аналитика и текст</div>
+        <div><span class="swatch lavender"></span> Perplexity — ресёрч и проверка</div>
+        <div><span class="swatch light"></span> Cursor — код и автоматизация</div>
+        <div><span class="swatch navy"></span> Claude — креативы и презентации</div>
+      </div>
+    </div>
+  </div>
 
   <div class="insight">
     <p>🔑 ИИ — это калькулятор для умственного труда. Он считает быстрее вас, но какие цифры вводить и что с результатом делать — решаете вы.</p>
@@ -297,6 +429,10 @@
   <div class="practice">
     <h3>🛠 Практическое задание</h3>
     <p>Откройте любой чат-ИИ (ChatGPT, Claude или DeepSeek) и задайте ему три вопроса по вашей текущей рабочей задаче. Сравните ответы. Заметили разницу в стиле и точности? Запишите наблюдения — мы вернёмся к ним в Блоке 3.</p>
+    <div class="btn-group" style="margin-top:14px;margin-bottom:0;">
+      <button class="btn btn-primary">✅ Задание понятно</button>
+      <button class="btn btn-accent">📩 Отправить результат</button>
+    </div>
   </div>
 
 </div>
