@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курс по ИИ — структура</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: #0b0f15;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #e0e0e0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    max-width: 900px;
+    width: 100%;
+  }
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: #8b9bb4;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+  }
+  .tree {
+    border-left: 2px solid #2a3340;
+    padding-left: 20px;
+  }
+  .block {
+    margin-bottom: 6px;
+  }
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .block-header:hover {
+    background: #141c26;
+  }
+  .block-header.block-level {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #ffffff;
+    background: #111922;
+    border: 1px solid #1f2a36;
+    margin-bottom: 6px;
+  }
+  .block-header.sub-level {
+    font-weight: 500;
+    font-size: 0.93rem;
+    color: #c8d6e5;
+    padding-left: 28px;
+  }
+  .block-header.sub-sub-level {
+    font-weight: 400;
+    font-size: 0.87rem;
+    color: #9aadc2;
+    padding-left: 48px;
+  }
+  .arrow {
+    font-size: 0.7rem;
+    color: #5a6f85;
+    transition: transform 0.2s;
+    min-width: 14px;
+    text-align: center;
+  }
+  .arrow.open {
+    transform: rotate(90deg);
+  }
+  .children {
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .children.collapsed {
+    max-height: 0 !important;
+  }
+  .edit-btn {
+    margin-left: auto;
+    background: none;
+    border: 1px solid #2a3544;
+    color: #7a8fa0;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    opacity: 0;
+  }
+  .block-header:hover .edit-btn {
+    opacity: 1;
+  }
+  .edit-btn:hover {
+    background: #1e2b3a;
+    color: #c0d0e0;
+    border-color: #4a5f78;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: #141c26;
+    border: 1px solid #1f2a36;
+    color: #c8d6e5;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn:hover {
+    background: #1b2532;
+    border-color: #3a4d64;
+  }
+  .btn.active {
+    background: #1a3a5c;
+    border-color: #3b7abf;
+    color: #ffffff;
+  }
+  .status {
+    font-size: 0.8rem;
+    color: #5a7a5a;
+    margin-top: 20px;
+    min-height: 20px;
+  }
+  input.edit-input {
+    background: #1a2432;
+    border: 1px solid #3b5068;
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: inherit;
+    font-weight: inherit;
+    width: 100%;
+    font-family: inherit;
+  }
+  .save-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3a5a3a;
+    margin-left: 8px;
+  }
+  .save-indicator.saved {
+    background: #4caf50;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🧠 Курс по искусственному интеллекту</h1>
+  <p class="subtitle">Полная структура. Нажимайте на блоки для раскрытия, ✏️ для редактирования.</p>
+
+  <div class="controls">
+    <button class="btn" onclick="expandAll()">📖 Раскрыть всё</button>
+    <button class="btn" onclick="collapseAll()">📕 Свернуть всё</button>
+    <button class="btn" id="editModeBtn" onclick="toggleEditMode()">✏️ Режим редактирования</button>
+    <span style="color:#5a6f85;font-size:0.8rem;align-self:center;" id="editHint"></span>
+  </div>
+
+  <div class="tree" id="tree"></div>
+  <div class="status" id="status">
+    <span class="save-indicator" id="saveDot"></span> Изменения сохраняются автоматически в браузере
+  </div>
+</div>
+
+<script>
+// ==================== ДАННЫЕ КУРСА ====================
+const defaultData = [
+  {
+    id: "1",
+    title: "1. Вводный фундамент",
+    children: [
+      { id: "1.1", title: "1.1 Что такое ИИ" },
+      { id: "1.2", title: "1.2 Какие бывают направления ИИ" },
+      { id: "1.3", title: "1.3 Модель, продукт, оболочка, платформа, агент — в чём разница" },
+      { id: "1.4", title: "1.4 Уровни возможностей ИИ-систем" },
+      { id: "1.5", title: "1.5 Токены, контекст, ветка общения, память в рамках чата" },
+      { id: "1.6", title: "1.6 Почему разные ИИ умеют разное" },
+      { id: "1.7", title: "1.7 Как выбрать тип ИИ под задачу" }
+    ]
+  },
+  {
+    id: "2",
+    title: "2. Базовое использование ИИ в работе",
+    children: [
+      { id: "2.1", title: "2.1 Как правильно ставить задачу ИИ" },
+      { id: "2.2", title: "2.2 Как давать контекст" },
+      { id: "2.3", title: "2.3 Как получать точный результат" },
+      { id: "2.4", title: "2.4 Как проверять ответ" },
+      { id: "2.5", title: "2.5 Как вести длинный диалог" },
+      { id: "2.6", title: "2.6 Типовые ошибки" },
+      { id: "2.7", title: "2.7 Базовые кейсы по работе" }
+    ]
+  },
+  {
+    id: "3",
+    title: "3. Обзор ключевых моделей",
+    children: [
+      { id: "3.1", title: "3.1 GPT" },
+      { id: "3.2", title: "3.2 Claude" },
+      { id: "3.3", title: "3.3 Gemini" },
+      { id: "3.4", title: "3.4 DeepSeek" },
+      { id: "3.5", title: "3.5 Дополнительные модели при необходимости" }
+    ]
+  },
+  {
+    id: "4",
+    title: "4. Обзор ключевых продуктов и оболочек",
+    children: [
+      {
+        id: "4.1",
+        title: "4.1 ChatGPT",
+        children: [
+          { id: "4.1.1", title: "4.1.1 Projects" },
+          { id: "4.1.2", title: "4.1.2 Custom GPTs / дополнительные режимы" }
+        ]
+      },
+      {
+        id: "4.2",
+        title: "4.2 Claude app",
+        children: [
+          { id: "4.2.1", title: "4.2.1 Работа с документами" },
+          { id: "4.2.2", title: "4.2.2 Отдельные режимы / outputs" }
+        ]
+      },
+      {
+        id: "4.3",
+        title: "4.3 Gemini app",
+        children: [
+          { id: "4.3.1", title: "4.3.1 Интеграция с Google" },
+          { id: "4.3.2", title: "4.3.2 Workspace-сценарии" }
+        ]
+      },
+      {
+        id: "4.4",
+        title: "4.4 Perplexity",
+        children: [
+          { id: "4.4.1", title: "4.4.1 Spaces" },
+          { id: "4.4.2", title: "4.4.2 Поисковые и research-функции" },
+          { id: "4.4.3", title: "4.4.3 Другие ключевые режимы и функции внутри продукта" }
+        ]
+      },
+      {
+        id: "4.5",
+        title: "4.5 Cursor",
+        children: [
+          { id: "4.5.1", title: "4.5.1 Чат и работа с кодовой базой" },
+          { id: "4.5.2", title: "4.5.2 Агентные режимы" },
+          { id: "4.5.3", title: "4.5.3 Background agents" },
+          { id: "4.5.4", title: "4.5.4 Выбор моделей внутри Cursor" }
+        ]
+      },
+      {
+        id: "4.6",
+        title: "4.6 Microsoft Copilot",
+        children: [
+          { id: "4.6.1", title: "4.6.1 Word / Excel / Teams" },
+          { id: "4.6.2", title: "4.6.2 Корпоративные сценарии" }
+        ]
+      },
+      {
+        id: "4.7",
+        title: "4.7 Мульти-модельные оболочки",
+        children: [
+          { id: "4.7.1", title: "4.7.1 Poe" },
+          { id: "4.7.2", title: "4.7.2 TypingMind" },
+          { id: "4.7.3", title: "4.7.3 Когда они нужны и когда не заменяют официальный продукт" }
+        ]
+      },
+      {
+        id: "4.8",
+        title: "4.8 Российские решения",
+        children: [
+          { id: "4.8.1", title: "4.8.1 GigaChat" },
+          { id: "4.8.2", title: "4.8.2 Алиса / YandexGPT" },
+          { id: "4.8.3", title: "4.8.3 Плюсы, минусы, ограничения, интеграции" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "5",
+    title: "5. Вспомогательные продукты и рабочая инфраструктура",
+    children: [
+      { id: "5.1", title: "5.1 GitHub" },
+      { id: "5.2", title: "5.2 Figma AI" },
+      { id: "5.3", title: "5.3 Google Sheets + Gemini" },
+      { id: "5.4", title: "5.4 Photoshop AI / Firefly" },
+      { id: "5.5", title: "5.5 Ключевые платформы с готовыми AI-решениями" }
+    ]
+  },
+  {
+    id: "6",
+    title: "6. Практика выбора ИИ под задачу",
+    children: [
+      { id: "6.1", title: "6.1 Как выбрать ИИ для текста" },
+      { id: "6.2", title: "6.2 Для поиска" },
+      { id: "6.3", title: "6.3 Для изображений" },
+      { id: "6.4", title: "6.4 Для видео" },
+      { id: "6.5", title: "6.5 Для кода" },
+      { id: "6.6", title: "6.6 Для автоматизации" },
+      { id: "6.7", title: "6.7 Для телефона и ПК" },
+      { id: "6.8", title: "6.8 Практические мини-кейсы и тесты" }
+    ]
+  },
+  {
+    id: "7",
+    title: "7. Expert 1 — создать свой продукт с ИИ",
+    children: [
+      { id: "7.1", title: "7.1 Сайт" },
+      { id: "7.2", title: "7.2 Бот" },
+      { id: "7.3", title: "7.3 Приложение на телефон" }
+    ]
+  },
+  {
+    id: "8",
+    title: "8. Expert 2 — создать первого ИИ-агента для работы",
+    children: [
+      { id: "8.1", title: "8.1 Выявление потребности" },
+      { id: "8.2", title: "8.2 Выбор повторяющейся задачи" },
+      { id: "8.3", title: "8.3 Проектирование простого агента" },
+      { id: "8.4", title: "8.4 Сборка прототипа" },
+      { id: "8.5", title: "8.5 Проверка на реальной задаче" }
+    ]
+  },
+  {
+    id: "9",
+    title: "9. Expert 3 — внедрение ИИ в работу компании",
+    children: [
+      { id: "9.1", title: "9.1 Обучение чат-бота" },
+      { id: "9.2", title: "9.2 Обучение voice-бота" },
+      { id: "9.3", title: "9.3 Создание кастомного ИИ под отдел" },
+      { id: "9.4", title: "9.4 Workflow и автоматизация" },
+      { id: "9.5", title: "9.5 Knowledge assistant" },
+      { id: "9.6", title: "9.6 Корпоративная AI-экосистема" },
+      { id: "9.7", title: "9.7 Ограничения, безопасность, роли, контроль качества" }
+    ]
+  }
+];
+
+// ==================== СОСТОЯНИЕ ====================
+let courseData = JSON.parse(localStorage.getItem('aiCourseData')) || JSON.parse(JSON.stringify(defaultData));
+let collapsedState = JSON.parse(localStorage.getItem('aiCourseCollapsed')) || {};
+let editMode = false;
+
+// ==================== РЕНДЕР ====================
+function renderTree() {
+  const tree = document.getElementById('tree');
+  tree.innerHTML = '';
+  courseData.forEach(block => tree.appendChild(createBlockElement(block, 'block-level')));
+}
+
+function createBlockElement(node, levelClass) {
+  const div = document.createElement('div');
+  div.className = 'block';
+  div.dataset.id = node.id;
+
+  const header = document.createElement('div');
+  header.className = `block-header ${levelClass}`;
+
+  const hasChildren = node.children && node.children.length > 0;
+
+  const arrow = document.createElement('span');
+  arrow.className = 'arrow';
+  arrow.textContent = hasChildren ? '▶' : '';
+  if (hasChildren && !collapsedState[node.id]) {
+    arrow.classList.add('open');
+  }
+  header.appendChild(arrow);
+
+  const titleSpan = document.createElement('span');
+  titleSpan.textContent = node.title;
+  titleSpan.className = 'title-text';
+  header.appendChild(titleSpan);
+
+  const editBtn = document.createElement('button');
+  editBtn.className = 'edit-btn';
+  editBtn.textContent = '✏️';
+  editBtn.title = 'Редактировать название';
+  editBtn.onclick = (e) => {
+    e.stopPropagation();
+    startEdit(node, titleSpan, header);
+  };
+  header.appendChild(editBtn);
+
+  header.onclick = (e) => {
+    if (e.target.classList.contains('edit-btn') || e.target.tagName === 'INPUT') return;
+    if (hasChildren) {
+      toggleCollapse(node.id);
+    }
+  };
+
+  div.appendChild(header);
+
+  if (hasChildren) {
+    const childrenContainer = document.createElement('div');
+    childrenContainer.className = 'children';
+    if (collapsedState[node.id]) {
+      childrenContainer.classList.add('collapsed');
+      childrenContainer.style.maxHeight = '0px';
+    } else {
+      childrenContainer.style.maxHeight = 'none';
+    }
+
+    const childLevelClass = levelClass === 'block-level' ? 'sub-level' : 'sub-sub-level';
+    node.children.forEach(child => {
+      childrenContainer.appendChild(createBlockElement(child, childLevelClass));
+    });
+    div.appendChild(childrenContainer);
+  }
+
+  return div;
+}
+
+function toggleCollapse(id) {
+  collapsedState[id] = !collapsedState[id];
+  saveState();
+  renderTree();
+}
+
+function expandAll() {
+  collapsedState = {};
+  saveState();
+  renderTree();
+}
+
+function collapseAll() {
+  courseData.forEach(b => collapseRecursive(b));
+  saveState();
+  renderTree();
+}
+
+function collapseRecursive(node) {
+  collapsedState[node.id] = true;
+  if (node.children) node.children.forEach(collapseRecursive);
+}
+
+function saveState() {
+  localStorage.setItem('aiCourseData', JSON.stringify(courseData));
+  localStorage.setItem('aiCourseCollapsed', JSON.stringify(collapsedState));
+  document.getElementById('saveDot').classList.add('saved');
+  setTimeout(() => document.getElementById('saveDot').classList.remove('saved'), 600);
+}
+
+// ==================== РЕДАКТИРОВАНИЕ ====================
+function startEdit(node, titleSpan, header) {
+  if (!editMode) {
+    toggleEditMode();
+  }
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'edit-input';
+  input.value = node.title;
+  input.style.width = '100%';
+
+  titleSpan.replaceWith(input);
+  input.focus();
+  input.select();
+
+  const finish = () => {
+    const newTitle = input.value.trim();
+    if (newTitle && newTitle !== node.title) {
+      node.title = newTitle;
+      updateNodeInData(courseData, node.id, newTitle);
+      saveState();
+    }
+    renderTree();
+  };
+
+  input.addEventListener('blur', finish);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { input.blur(); }
+    if (e.key === 'Escape') { renderTree(); }
+  });
+}
+
+function updateNodeInData(nodes, id, newTitle) {
+  for (const node of nodes) {
+    if (node.id === id) {
+      node.title = newTitle;
+      return true;
+    }
+    if (node.children && updateNodeInData(node.children, id, newTitle)) return true;
+  }
+  return false;
+}
+
+function toggleEditMode() {
+  editMode = !editMode;
+  const btn = document.getElementById('editModeBtn');
+  const hint = document.getElementById('editHint');
+  if (editMode) {
+    btn.classList.add('active');
+    btn.textContent = '✏️ Режим редактирования (вкл)';
+    hint.textContent = '— нажимайте ✏️ на любом пункте';
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = '✏️ Режим редактирования';
+    hint.textContent = '';
+  }
+  renderTree();
+}
+
+// ==================== ИНИЦИАЛИЗАЦИЯ ====================
+renderTree();
+</script>
+</body>
+</html>
