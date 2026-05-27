@@ -3,709 +3,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курс по ИИ — полная структура</title>
+<title>ИИ в работе маркетолога — тестовая страница</title>
 <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+  @import url('https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;600;700&family=PT+Serif:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
-    background: #0b0f15;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: #e0e0e0;
-    padding: 20px;
+    background: #e8ecf1;
     display: flex;
     justify-content: center;
+    padding: 40px 20px;
+    font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
   }
-  .container {
-    max-width: 960px;
-    width: 100%;
-  }
-  h1 {
-    font-size: 1.7rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-    color: #ffffff;
-    letter-spacing: -0.3px;
-  }
-  .subtitle {
-    color: #8b9bb4;
-    margin-bottom: 22px;
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-  .tree {
-    border-left: 2px solid #2a3340;
-    padding-left: 16px;
-  }
-  .block {
-    margin-bottom: 3px;
-  }
-  .block-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
-    padding: 9px 10px;
-    border-radius: 7px;
-    cursor: pointer;
-    transition: background 0.15s;
-    user-select: none;
+
+  /* СТРАНИЦА PDF */
+  .page {
+    width: 800px;
+    min-height: 1000px;
+    background: #ffffff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    padding: 70px 80px 60px;
     position: relative;
   }
-  .block-header:hover {
-    background: #141c26;
-  }
-  .block-header.block-level {
-    font-weight: 700;
-    font-size: 1rem;
-    color: #ffffff;
-    background: #111922;
-    border: 1px solid #1f2a36;
-    margin-bottom: 5px;
-  }
-  .block-header.sub-level {
-    font-weight: 500;
-    font-size: 0.9rem;
-    color: #c8d6e5;
-    padding-left: 22px;
-  }
-  .block-header.sub-sub-level {
-    font-weight: 400;
-    font-size: 0.83rem;
-    color: #9aadc2;
-    padding-left: 38px;
-  }
-  .arrow {
-    font-size: 0.65rem;
-    color: #5a6f85;
-    transition: transform 0.2s;
-    min-width: 13px;
-    text-align: center;
-    margin-top: 2px;
-  }
-  .arrow.open {
-    transform: rotate(90deg);
-  }
-  .children {
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-  }
-  .children.collapsed {
-    max-height: 0 !important;
-  }
-  .desc-badge {
-    font-size: 0.66rem;
-    background: #1a2a3a;
-    color: #7eb8da;
-    padding: 1px 6px;
-    border-radius: 3px;
-    margin-left: 5px;
-    white-space: nowrap;
-    cursor: pointer;
-    border: 1px solid #253545;
-    transition: all 0.15s;
-  }
-  .desc-badge:hover {
-    background: #1e354b;
-    color: #a0d4f0;
-  }
-  .desc-tooltip {
-    display: none;
+
+  /* КОЛОНТИТУЛЫ */
+  .page::before {
+    content: 'Глава 1. Вводный фундамент';
     position: absolute;
-    background: #1a2432;
-    border: 1px solid #3b5068;
-    color: #d0dce8;
-    padding: 10px 14px;
-    border-radius: 7px;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    max-width: 380px;
-    z-index: 100;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-    font-weight: 400;
-    cursor: default;
-    left: 0;
-    right: 0;
-  }
-  .edit-btn {
-    margin-left: auto;
-    background: none;
-    border: 1px solid #2a3544;
-    color: #7a8fa0;
-    padding: 2px 8px;
-    border-radius: 4px;
+    top: 30px;
+    left: 80px;
+    font-family: 'PT Sans', 'Arial', sans-serif;
     font-size: 0.7rem;
-    cursor: pointer;
-    transition: all 0.15s;
-    opacity: 0;
+    color: #8b9bb4;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .page::after {
+    content: '12';
+    position: absolute;
+    bottom: 30px;
+    right: 80px;
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-size: 0.7rem;
+    color: #8b9bb4;
+  }
+
+  /* ЗАГОЛОВКИ */
+  h1 {
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #1a2b3c;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  h2 {
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #1a2b3c;
+    margin-top: 32px;
+    margin-bottom: 10px;
+  }
+  h3 {
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #2d4a6e;
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+
+  /* ТЕКСТ */
+  p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #2d3a4a;
+    margin-bottom: 14px;
+  }
+
+  /* ПЛАШКА МОДЕЛИ */
+  .model-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0f4f8;
+    border: 1px solid #d0dce8;
+    border-radius: 5px;
+    padding: 3px 10px 3px 7px;
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2d4a6e;
     white-space: nowrap;
-    flex-shrink: 0;
   }
-  .block-header:hover .edit-btn {
-    opacity: 1;
-  }
-  .edit-btn:hover {
-    background: #1e2b3a;
-    color: #c0d0e0;
-    border-color: #4a5f78;
-  }
-  .controls {
-    display: flex;
-    gap: 7px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .btn {
-    background: #141c26;
-    border: 1px solid #1f2a36;
-    color: #c8d6e5;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: inherit;
-  }
-  .btn:hover {
-    background: #1b2532;
-    border-color: #3a4d64;
-  }
-  .btn.active {
-    background: #1a3a5c;
-    border-color: #3b7abf;
-    color: #ffffff;
-  }
-  .status {
-    font-size: 0.75rem;
-    color: #5a7a5a;
-    margin-top: 16px;
-    min-height: 20px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  input.edit-input {
-    background: #1a2432;
-    border: 1px solid #3b5068;
-    color: #ffffff;
-    padding: 3px 7px;
-    border-radius: 4px;
-    font-size: inherit;
-    font-weight: inherit;
-    width: 100%;
-    font-family: inherit;
-  }
-  .save-indicator {
+  .model-badge .dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #3a5a3a;
-    flex-shrink: 0;
+    display: inline-block;
   }
-  .save-indicator.saved {
-    background: #4caf50;
-  }
-  .header-content {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 3px;
+  .dot.deepseek { background: #4a90d9; }
+  .dot.cursor { background: #7c5ce7; }
+  .dot.perplexity { background: #e07b39; }
+  .dot.claude { background: #d4754b; }
+
+  /* ВЕРСИЯ */
+  .version-tag {
+    display: inline-block;
+    background: #e8ecf1;
+    color: #5a6f85;
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 4px;
   }
 
-  /* ======== КОД-БЛОК ======== */
-  .code-section {
-    margin-top: 28px;
-    border-top: 1px solid #1f2a36;
-    padding-top: 16px;
+  /* ПРИМЕР */
+  .example-block {
+    background: #f7f9fb;
+    border-left: 4px solid #e07b39;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 6px 6px 0;
   }
-  .code-toggle-btn {
-    background: #111922;
-    border: 1px solid #253240;
-    color: #8b9bb4;
-    padding: 9px 16px;
-    border-radius: 7px;
-    font-size: 0.84rem;
-    cursor: pointer;
-    font-family: inherit;
-    width: 100%;
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: all 0.15s;
-  }
-  .code-toggle-btn:hover {
-    background: #182231;
-    color: #bcc8d8;
-  }
-  .code-toggle-btn .chevron {
-    font-size: 0.75rem;
-    transition: transform 0.25s;
-  }
-  .code-toggle-btn.open .chevron {
-    transform: rotate(180deg);
-  }
-  .code-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
-  }
-  .code-content.expanded {
-    max-height: 2000px;
-  }
-  .code-box {
-    background: #0a0e14;
-    border: 1px solid #1f2a36;
-    border-radius: 7px;
-    margin-top: 8px;
-    position: relative;
-  }
-  .code-box pre {
-    padding: 14px;
-    margin: 0;
+  .example-block .example-label {
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-weight: 700;
     font-size: 0.72rem;
-    line-height: 1.5;
-    color: #a0b0c0;
-    overflow-x: auto;
-    white-space: pre-wrap;
-    word-break: break-word;
-    max-height: 400px;
-    overflow-y: auto;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #e07b39;
+    margin-bottom: 6px;
   }
-  .code-box .copy-btn {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: #1a2838;
-    border: 1px solid #2a3a4e;
-    color: #b0c4d8;
-    padding: 5px 10px;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.15s;
+  .example-block p {
+    margin-bottom: 0;
   }
-  .code-box .copy-btn:hover {
-    background: #233449;
+
+  /* ВАЖНАЯ МЫСЛЬ */
+  .insight {
+    border-left: 4px solid #2d4a6e;
+    padding: 14px 18px;
+    margin: 22px 0;
+    background: #f4f7fa;
+    border-radius: 0 6px 6px 0;
+  }
+  .insight p {
+    font-weight: 600;
+    color: #1a2b3c;
+    margin-bottom: 0;
+  }
+
+  /* ТАБЛИЦА */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+    font-size: 0.82rem;
+  }
+  thead th {
+    background: #1a2b3c;
     color: #ffffff;
+    font-family: 'PT Sans', 'Arial', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-align: left;
+    padding: 10px 14px;
   }
-  .code-box .copy-btn.copied {
-    background: #1a3d2a;
-    border-color: #2d6a3e;
-    color: #7ee89e;
+  thead th:first-child { border-radius: 5px 0 0 0; }
+  thead th:last-child { border-radius: 0 5px 0 0; }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e0e6ed;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+
+  /* ЧЕК-ЛИСТ */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+  }
+  .checklist li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 0.88rem;
+    color: #2d3a4a;
+  }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #c0cdd8;
+    border-radius: 3px;
+  }
+
+  /* ПРАКТИЧЕСКОЕ ЗАДАНИЕ */
+  .practice {
+    background: #f0f4f8;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 30px;
+  }
+  .practice h3 {
+    margin-top: 0;
+    color: #1a2b3c;
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>🧠 Курс по искусственному интеллекту</h1>
-  <p class="subtitle">Полная структура с описаниями. Нажимайте на блоки для раскрытия, на (?) для описания, ✏️ для редактирования.</p>
 
-  <div class="controls">
-    <button class="btn" onclick="expandAll()">📖 Раскрыть всё</button>
-    <button class="btn" onclick="collapseAll()">📕 Свернуть всё</button>
-    <button class="btn" id="editModeBtn" onclick="toggleEditMode()">✏️ Режим редактирования</button>
-    <span style="color:#5a6f85;font-size:0.76rem;align-self:center;" id="editHint"></span>
+<div class="page">
+
+  <h1>1.1 Что такое ИИ</h1>
+
+  <p>Искусственный интеллект — это программа, которая умеет анализировать данные, находить закономерности и генерировать новый контент: текст, изображения, код, музыку. В отличие от обычной программы, которая действует по жёсткому алгоритму «если А — то Б», ИИ обучается на огромных массивах данных и предсказывает наиболее вероятный результат.</p>
+
+  <div class="insight">
+    <p>💡 ИИ не думает как человек. Он не осознаёт смысл текста и не имеет убеждений. Он предсказывает следующее слово, пиксель или ноту — и делает это настолько хорошо, что результат кажется осмысленным.</p>
   </div>
 
-  <div class="tree" id="tree"></div>
-  <div class="status">
-    <span class="save-indicator" id="saveDot"></span> Изменения сохраняются автоматически в браузере
+  <p>Современный ИИ, который мы используем в работе — это <strong>генеративный ИИ</strong>. Он не просто классифицирует данные, а создаёт новое: пишет письма, генерирует картинки, собирает отчёты, переводит видео с одного языка на другой.</p>
+
+  <h2>ИИ в работе маркетолога</h2>
+
+  <p>Вот как я использую генеративный ИИ в своих ежедневных задачах:</p>
+
+  <div class="example-block">
+    <div class="example-label">📋 Пример из практики</div>
+    <p>Мне нужно подготовить аналитику по рынку для клиента. Я открываю <span class="model-badge"><span class="dot deepseek"></span> DeepSeek</span> <span class="version-tag">май 2026</span>, загружаю несколько PDF с исследованиями и прошу сделать сводку с выводами. Затем иду в <span class="model-badge"><span class="dot perplexity"></span> Perplexity</span> <span class="version-tag">май 2026</span> и проверяю ключевые цифры через поиск с источниками. На выходе — отчёт, на который ушло 40 минут вместо 4 часов.</p>
   </div>
 
-  <!-- ======== СЕКЦИЯ С КОДОМ ======== -->
-  <div class="code-section">
-    <button class="code-toggle-btn" id="codeToggleBtn" onclick="toggleCodeSection()">
-      <span>📄 Исходный код страницы</span>
-      <span class="chevron">▼</span>
-    </button>
-    <div class="code-content" id="codeContent">
-      <div class="code-box">
-        <button class="copy-btn" id="copyBtn" onclick="copyCode()">📋 Копировать</button>
-        <pre id="codePre"></pre>
-      </div>
-    </div>
+  <h2>Где ИИ уже работает прямо сейчас</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Сфера</th>
+        <th>Что делает ИИ</th>
+        <th>Инструмент (май 2026)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Маркетинг</td>
+        <td>Пишет тексты, создаёт креативы, анализирует аудиторию</td>
+        <td><span class="model-badge"><span class="dot claude"></span> Claude</span></td>
+      </tr>
+      <tr>
+        <td>Дизайн</td>
+        <td>Генерирует изображения, редактирует визуалы</td>
+        <td>Midjourney, Photoshop AI</td>
+      </tr>
+      <tr>
+        <td>Разработка</td>
+        <td>Пишет и проверяет код, ищет баги</td>
+        <td><span class="model-badge"><span class="dot cursor"></span> Cursor</span></td>
+      </tr>
+      <tr>
+        <td>Аналитика</td>
+        <td>Строит графики, ищет инсайты в данных</td>
+        <td>Google Sheets + Gemini</td>
+      </tr>
+      <tr>
+        <td>Коммуникации</td>
+        <td>Отвечает на письма, транскрибирует встречи</td>
+        <td>Claude, ElevenLabs</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Главное, что я понял за время работы с ИИ: это не замена специалисту, а <strong>инструмент усиления</strong>. Он берёт на себя рутину и ускоряет процессы, но стратегию, ответственность и финальные решения оставляю за собой.</p>
+
+  <div class="insight">
+    <p>🔑 ИИ — это калькулятор для умственного труда. Он считает быстрее вас, но какие цифры вводить и что с результатом делать — решаете вы.</p>
   </div>
+
+  <h2>Главные выводы</h2>
+
+  <ul class="checklist">
+    <li>ИИ — программа, которая обучается на данных и генерирует новое</li>
+    <li>Он не думает, а предсказывает — поэтому его нужно проверять</li>
+    <li>Генеративный ИИ уже встроен в десятки рабочих инструментов</li>
+    <li>ИИ не заменяет человека, а усиливает его возможности</li>
+  </ul>
+
+  <div class="practice">
+    <h3>🛠 Практическое задание</h3>
+    <p>Откройте любой чат-ИИ (ChatGPT, Claude или DeepSeek) и задайте ему три вопроса по вашей текущей рабочей задаче. Сравните ответы. Заметили разницу в стиле и точности? Запишите наблюдения — мы вернёмся к ним в Блоке 3.</p>
+  </div>
+
 </div>
 
-<script>
-// ==================== ДАННЫЕ КУРСА С ОПИСАНИЯМИ ====================
-const defaultData = [
-  {
-    id: "1",
-    title: "1. Вводный фундамент",
-    desc: "Базовые понятия ИИ: что это, как работает, какие бывают направления, модели, продукты, оболочки, агенты. Учимся выбирать ИИ под задачу.",
-    children: [
-      { id: "1.1", title: "1.1 Что такое ИИ", desc: "Простое определение ИИ. Чем отличается от обычной программы. Генеративный ИИ. Где используется. ИИ — инструмент усиления, а не магия." },
-      { id: "1.2", title: "1.2 Какие бывают направления ИИ", desc: "Текстовые, поисковые, для изображений, видео, аудио, кода, таблиц, агенты и автоматизация." },
-      { id: "1.3", title: "1.3 Модель, продукт, оболочка, платформа, агент", desc: "Ключевые понятия: модель — движок, продукт — сервис, оболочка — интерфейс, платформа — среда, агент — исполнитель. Почему GPT и ChatGPT — не одно и то же." },
-      { id: "1.4", title: "1.4 Уровни возможностей ИИ-систем", desc: "6 уровней: чат → файлы → research → рабочая среда → агенты → автоматизация. Важно выбирать уровень под задачу." },
-      { id: "1.5", title: "1.5 Токены, контекст, память", desc: "Что такое токены и контекстное окно. Почему длинный диалог ухудшает ответ. Как обновлять контекст и когда начинать новый чат." },
-      { id: "1.6", title: "1.6 Почему разные ИИ умеют разное", desc: "Разные модели обучены по-разному. Отличаются стиль, инструменты, уровень осторожности. Важно тестировать несколько ИИ." },
-      { id: "1.7", title: "1.7 Как выбрать тип ИИ под задачу", desc: "Сначала задача → потом инструмент. Определяем: текст/поиск/код/картинка, нужен ли интернет, файлы, интеграции." }
-    ]
-  },
-  {
-    id: "2",
-    title: "2. Базовое использование ИИ в работе",
-    desc: "Практические навыки: как ставить задачу, давать контекст, получать точный результат, проверять ответ, вести диалог и избегать ошибок.",
-    children: [
-      { id: "2.1", title: "2.1 Как правильно ставить задачу ИИ", desc: "Формулировка цели, чёткие инструкции, ограничения, формат ответа." },
-      { id: "2.2", title: "2.2 Как давать контекст", desc: "Роль, аудитория, тон, примеры, что включить в промпт для качественного ответа." },
-      { id: "2.3", title: "2.3 Как получать точный результат", desc: "Уточнения, итерации, проверка фактов, запрос альтернативных вариантов." },
-      { id: "2.4", title: "2.4 Как проверять ответ", desc: "Фактчекинг, перекрёстная проверка, критическое мышление, типовые ловушки." },
-      { id: "2.5", title: "2.5 Как вести длинный диалог", desc: "Удержание контекста, резюмирование, обновление вводных, разделение задач по чатам." },
-      { id: "2.6", title: "2.6 Типовые ошибки", desc: "Размытые запросы, перегрузка контекста, слепое доверие, смешение задач в одном чате." },
-      { id: "2.7", title: "2.7 Базовые кейсы по работе", desc: "Письма, отчёты, переводы, саммари, генерация идей, подготовка презентаций." }
-    ]
-  },
-  {
-    id: "3",
-    title: "3. Обзор ключевых моделей",
-    desc: "Разбираем именно модели (движки), а не продукты. Их сильные стороны, отличия, когда какую выбирать.",
-    children: [
-      { id: "3.1", title: "3.1 GPT", desc: "OpenAI. Универсальность, генерация текста, код, логика, мультимодальность. Версии и отличия." },
-      { id: "3.2", title: "3.2 Claude", desc: "Anthropic. Анализ длинных текстов, документы, аккуратность, стиль изложения, безопасность." },
-      { id: "3.3", title: "3.3 Gemini", desc: "Google DeepMind. Мультимодальность, интеграция с Google, поиск, работа с данными." },
-      { id: "3.4", title: "3.4 DeepSeek", desc: "Китайская модель. Логика, код, математика, открытый исходный код, доступность." },
-      { id: "3.5", title: "3.5 Дополнительные модели", desc: "Другие значимые модели: Mistral, Llama, Grok и др. Когда они полезны." }
-    ]
-  },
-  {
-    id: "4",
-    title: "4. Обзор ключевых продуктов и оболочек",
-    desc: "Продукты — готовые сервисы для пользователя. Оболочки — интерфейсы с доступом к разным моделям. Их отличия, сценарии, плюсы и минусы.",
-    children: [
-      {
-        id: "4.1",
-        title: "4.1 ChatGPT",
-        desc: "Официальный продукт OpenAI. Базовые возможности, сильные стороны, ограничения, типовые сценарии.",
-        children: [
-          { id: "4.1.1", title: "4.1.1 Projects", desc: "Организация работы: группировка чатов, общие инструкции, файлы проекта." },
-          { id: "4.1.2", title: "4.1.2 Custom GPTs / доп. режимы", desc: "Создание кастомных версий ChatGPT под свои задачи без кода." }
-        ]
-      },
-      {
-        id: "4.2",
-        title: "4.2 Claude app",
-        desc: "Официальный продукт Anthropic. Стиль работы, анализ документов, длинные материалы.",
-        children: [
-          { id: "4.2.1", title: "4.2.1 Работа с документами", desc: "Загрузка и анализ PDF, DOCX, TXT и других форматов." },
-          { id: "4.2.2", title: "4.2.2 Отдельные режимы / outputs", desc: "Артефакты, интерактивные результаты, стилизация ответов." }
-        ]
-      },
-      {
-        id: "4.3",
-        title: "4.3 Gemini app",
-        desc: "Официальный продукт Google. Связь с экосистемой Google, сильные стороны.",
-        children: [
-          { id: "4.3.1", title: "4.3.1 Интеграция с Google", desc: "Gmail, Drive, Calendar — ИИ внутри рабочей экосистемы." },
-          { id: "4.3.2", title: "4.3.2 Workspace-сценарии", desc: "Google Docs, Sheets, Slides с ИИ-помощью." }
-        ]
-      },
-      {
-        id: "4.4",
-        title: "4.4 Perplexity",
-        desc: "Answer engine и research-платформа. Поиск с источниками, сравнение, глубокий ресёрч.",
-        children: [
-          { id: "4.4.1", title: "4.4.1 Spaces", desc: "Организация исследований по темам, коллекции запросов и источников." },
-          { id: "4.4.2", title: "4.4.2 Поисковые и research-функции", desc: "Deep Research, быстрый поиск, сравнение источников, проверка фактов." },
-          { id: "4.4.3", title: "4.4.3 Другие режимы и функции", desc: "Загрузка файлов, изображений, выбор модели, Pro-поиск." }
-        ]
-      },
-      {
-        id: "4.5",
-        title: "4.5 Cursor",
-        desc: "AI code editor. Работа с кодовой базой, агенты, фоновые задачи.",
-        children: [
-          { id: "4.5.1", title: "4.5.1 Чат и работа с кодовой базой", desc: "Понимание всего проекта, рефакторинг, объяснение кода." },
-          { id: "4.5.2", title: "4.5.2 Агентные режимы", desc: "Автономное выполнение задач: правка кода, создание файлов, отладка." },
-          { id: "4.5.3", title: "4.5.3 Background agents", desc: "Фоновые агенты: код-ревью, поиск багов, оптимизация без прерывания работы." },
-          { id: "4.5.4", title: "4.5.4 Выбор моделей внутри Cursor", desc: "Подключение GPT-4o, Claude, Gemini и других моделей." }
-        ]
-      },
-      {
-        id: "4.6",
-        title: "4.6 Microsoft Copilot",
-        desc: "Корпоративный ИИ-помощник внутри Microsoft 365.",
-        children: [
-          { id: "4.6.1", title: "4.6.1 Word / Excel / Teams", desc: "Copilot в офисных приложениях: документы, таблицы, встречи." },
-          { id: "4.6.2", title: "4.6.2 Корпоративные сценарии", desc: "Командная работа, безопасность, интеграция с SharePoint и другими сервисами." }
-        ]
-      },
-      {
-        id: "4.7",
-        title: "4.7 Мульти-модельные оболочки",
-        desc: "Платформы с доступом ко многим моделям в одном интерфейсе.",
-        children: [
-          { id: "4.7.1", title: "4.7.1 Poe", desc: "Платформа от Quora. Множество моделей, создание ботов, сообщество." },
-          { id: "4.7.2", title: "4.7.2 TypingMind", desc: "Кастомный интерфейс поверх API. Полный контроль над моделями, промптами, историей." },
-          { id: "4.7.3", title: "4.7.3 Когда нужны, а когда нет", desc: "Плюсы: доступ ко многим моделям. Минусы: не всегда полная замена официальным продуктам." }
-        ]
-      },
-      {
-        id: "4.8",
-        title: "4.8 Российские решения",
-        desc: "Локальные ИИ-продукты: преимущества доступности, русскоязычный контекст, ограничения.",
-        children: [
-          { id: "4.8.1", title: "4.8.1 GigaChat", desc: "Экосистема Сбера: модели, embeddings, разработческий контур. Плюсы и минусы." },
-          { id: "4.8.2", title: "4.8.2 Алиса / YandexGPT", desc: "Яндекс-экосистема: кросс-девайс, контекст, голос, интеграции с сервисами." },
-          { id: "4.8.3", title: "4.8.3 Плюсы, минусы, ограничения", desc: "Сравнение с мировыми лидерами. Когда российские решения оправданы." }
-        ]
-      }
-    ]
-  },
-  {
-    id: "5",
-    title: "5. Вспомогательные продукты и рабочая инфраструктура",
-    desc: "Инструменты для реального внедрения ИИ в работу: GitHub, Figma AI, Google Sheets, Photoshop AI и платформы с готовыми решениями.",
-    children: [
-      { id: "5.1", title: "5.1 GitHub", desc: "Не просто хранилище кода — платформа для поиска open-source AI-решений, трендов, шаблонов. Как использовать не-разработчику." },
-      { id: "5.2", title: "5.2 Figma AI", desc: "AI в дизайне: связка GPT/Claude для структуры → Figma AI для визуала → сайт/презентация." },
-      { id: "5.3", title: "5.3 Google Sheets + Gemini", desc: "Формулы, анализ данных, графики, связь с Gmail и Drive. Сценарии для маркетинга и аналитики." },
-      { id: "5.4", title: "5.4 Photoshop AI / Firefly", desc: "Генерация и редактирование изображений. Связка с Photoshop. Рекламные материалы и визуалы." },
-      { id: "5.5", title: "5.5 Платформы с готовыми AI-решениями", desc: "GitHub curated lists, каталоги AI agents, OSS Insight, Trendshift — где искать готовые инструменты." }
-    ]
-  },
-  {
-    id: "6",
-    title: "6. Практика выбора ИИ под задачу",
-    desc: "Применяем знания на практике: выбираем ИИ для текста, поиска, изображений, видео, кода, автоматизации, телефона/ПК. Мини-кейсы и тесты.",
-    children: [
-      { id: "6.1", title: "6.1 Для текста", desc: "Сравнение моделей и продуктов для копирайтинга, аналитики, документов." },
-      { id: "6.2", title: "6.2 Для поиска", desc: "Perplexity, Gemini, ChatGPT Search — что когда использовать." },
-      { id: "6.3", title: "6.3 Для изображений", desc: "Midjourney, DALL-E, Firefly, Stable Diffusion — сравнение и выбор." },
-      { id: "6.4", title: "6.4 Для видео", desc: "Runway, Pika, Sora и другие. Генерация, монтаж, сценарии." },
-      { id: "6.5", title: "6.5 Для кода", desc: "Cursor, Copilot, ChatGPT, Claude — что для каких задач разработки." },
-      { id: "6.6", title: "6.6 Для автоматизации", desc: "Make, Zapier, n8n с ИИ — связки и сценарии." },
-      { id: "6.7", title: "6.7 Для телефона и ПК", desc: "Мобильные приложения, голосовые ассистенты, десктоп-клиенты." },
-      { id: "6.8", title: "6.8 Мини-кейсы и тесты", desc: "Практические задания на выбор правильного ИИ под конкретную рабочую ситуацию." }
-    ]
-  },
-  {
-    id: "7",
-    title: "7. Expert 1 — создать свой продукт с ИИ",
-    desc: "Три трека практической разработки: сайт, бот, мобильное приложение с использованием ИИ.",
-    children: [
-      { id: "7.1", title: "7.1 Сайт", desc: "Создание сайта с ИИ-функционалом: от идеи до публикации." },
-      { id: "7.2", title: "7.2 Бот", desc: "Разработка чат-бота с ИИ для Telegram, WhatsApp или сайта." },
-      { id: "7.3", title: "7.3 Приложение на телефон", desc: "Мобильное приложение с ИИ: проектирование, разработка, публикация." }
-    ]
-  },
-  {
-    id: "8",
-    title: "8. Expert 2 — создать первого ИИ-агента для работы",
-    desc: "От выявления потребности до проверки на реальной задаче. Проектирование и сборка простого ИИ-агента.",
-    children: [
-      { id: "8.1", title: "8.1 Выявление потребности", desc: "Как найти задачу, которую стоит автоматизировать агентом." },
-      { id: "8.2", title: "8.2 Выбор повторяющейся задачи", desc: "Критерии: повторяемость, структурированность, измеримость результата." },
-      { id: "8.3", title: "8.3 Проектирование простого агента", desc: "Архитектура: триггер, шаги, инструменты, проверка, fallback." },
-      { id: "8.4", title: "8.4 Сборка прототипа", desc: "Практическая сборка на одной из платформ (n8n, Make, Cursor)." },
-      { id: "8.5", title: "8.5 Проверка на реальной задаче", desc: "Тестирование, отладка, метрики, итерации." }
-    ]
-  },
-  {
-    id: "9",
-    title: "9. Expert 3 — внедрение ИИ в работу компании",
-    desc: "Корпоративный уровень: чат-боты, voice-боты, кастомный ИИ под отдел, workflow, knowledge assistant, экосистема, безопасность.",
-    children: [
-      { id: "9.1", title: "9.1 Обучение чат-бота", desc: "Создание и обучение корпоративного чат-бота на внутренних данных компании." },
-      { id: "9.2", title: "9.2 Обучение voice-бота", desc: "Голосовые ИИ-ассистенты для колл-центра и внутренних задач." },
-      { id: "9.3", title: "9.3 Кастомный ИИ под отдел", desc: "Адаптация ИИ под специфику: продажи, HR, поддержка, юристы." },
-      { id: "9.4", title: "9.4 Workflow и автоматизация", desc: "Связки ИИ с CRM, ERP, документооборотом, задачами." },
-      { id: "9.5", title: "9.5 Knowledge assistant", desc: "Корпоративная база знаний с ИИ-доступом для сотрудников." },
-      { id: "9.6", title: "9.6 Корпоративная AI-экосистема", desc: "Взаимосвязь всех ИИ-инструментов компании в единую систему." },
-      { id: "9.7", title: "9.7 Безопасность и контроль", desc: "Ограничения, роли, контроль качества, защита данных, compliance." }
-    ]
-  }
-];
-
-// ==================== СОСТОЯНИЕ ====================
-let courseData = JSON.parse(localStorage.getItem('aiCourseDataV3')) || JSON.parse(JSON.stringify(defaultData));
-let collapsedState = JSON.parse(localStorage.getItem('aiCourseCollapsedV3')) || {};
-let editMode = false;
-
-// ==================== РЕНДЕР ====================
-function renderTree() {
-  const tree = document.getElementById('tree');
-  tree.innerHTML = '';
-  courseData.forEach(block => tree.appendChild(createBlockElement(block, 'block-level')));
-}
-
-function createBlockElement(node, levelClass) {
-  const div = document.createElement('div');
-  div.className = 'block';
-  div.dataset.id = node.id;
-
-  const header = document.createElement('div');
-  header.className = `block-header ${levelClass}`;
-
-  const hasChildren = node.children && node.children.length > 0;
-
-  const arrow = document.createElement('span');
-  arrow.className = 'arrow';
-  arrow.textContent = hasChildren ? '▶' : '';
-  if (hasChildren && !collapsedState[node.id]) {
-    arrow.classList.add('open');
-  }
-  header.appendChild(arrow);
-
-  const contentWrap = document.createElement('span');
-  contentWrap.className = 'header-content';
-
-  const titleSpan = document.createElement('span');
-  titleSpan.textContent = node.title;
-  titleSpan.className = 'title-text';
-  contentWrap.appendChild(titleSpan);
-
-  if (node.desc) {
-    const badge = document.createElement('span');
-    badge.className = 'desc-badge';
-    badge.textContent = '(?)';
-
-    const tooltip = document.createElement('span');
-    tooltip.className = 'desc-tooltip';
-    tooltip.textContent = node.desc;
-    badge.appendChild(tooltip);
-
-    badge.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const tt = badge.querySelector('.desc-tooltip');
-      if (tt.style.display === 'block') {
-        tt.style.display = 'none';
-      } else {
-        tt.style.display = 'block';
-        setTimeout(() => { tt.style.display = 'none'; }, 4000);
-      }
-    });
-
-    contentWrap.appendChild(badge);
-  }
-
-  header.appendChild(contentWrap);
-
-  const editBtn = document.createElement('button');
-  editBtn.className = 'edit-btn';
-  editBtn.textContent = '✏️';
-  editBtn.title = 'Редактировать название';
-  editBtn.onclick = (e) => {
-    e.stopPropagation();
-    startEdit(node, titleSpan, header);
-  };
-  header.appendChild(editBtn);
-
-  header.onclick = (e) => {
-    if (e.target.classList.contains('edit-btn') || e.target.tagName === 'INPUT' || e.target.closest('.desc-badge')) return;
-    if (hasChildren) toggleCollapse(node.id);
-  };
-
-  div.appendChild(header);
-
-  if (hasChildren) {
-    const cc = document.createElement('div');
-    cc.className = 'children';
-    if (collapsedState[node.id]) { cc.classList.add('collapsed'); cc.style.maxHeight = '0px'; }
-    else { cc.style.maxHeight = 'none'; }
-    const childClass = levelClass === 'block-level' ? 'sub-level' : 'sub-sub-level';
-    node.children.forEach(ch => cc.appendChild(createBlockElement(ch, childClass)));
-    div.appendChild(cc);
-  }
-
-  return div;
-}
-
-function toggleCollapse(id) {
-  collapsedState[id] = !collapsedState[id];
-  saveState();
-  renderTree();
-}
-
-function expandAll() { collapsedState = {}; saveState(); renderTree(); }
-function collapseAll() { courseData.forEach(b => collapseRecursive(b)); saveState(); renderTree(); }
-function collapseRecursive(node) { collapsedState[node.id] = true; if (node.children) node.children.forEach(collapseRecursive); }
-
-function saveState() {
-  localStorage.setItem('aiCourseDataV3', JSON.stringify(courseData));
-  localStorage.setItem('aiCourseCollapsedV3', JSON.stringify(collapsedState));
-  const dot = document.getElementById('saveDot');
-  dot.classList.add('saved');
-  setTimeout(() => dot.classList.remove('saved'), 600);
-}
-
-// ==================== РЕДАКТИРОВАНИЕ ====================
-function startEdit(node, titleSpan, header) {
-  if (!editMode) toggleEditMode();
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.className = 'edit-input';
-  input.value = node.title;
-  input.style.width = '100%';
-  titleSpan.replaceWith(input);
-  input.focus();
-  input.select();
-  const finish = () => {
-    const newTitle = input.value.trim();
-    if (newTitle && newTitle !== node.title) {
-      node.title = newTitle;
-      updateNode(courseData, node.id, newTitle);
-      saveState();
-    }
-    renderTree();
-  };
-  input.addEventListener('blur', finish);
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') input.blur();
-    if (e.key === 'Escape') renderTree();
-  });
-}
-
-function updateNode(nodes, id, newTitle) {
-  for (const n of nodes) {
-    if (n.id === id) { n.title = newTitle; return true; }
-    if (n.children && updateNode(n.children, id, newTitle)) return true;
-  }
-  return false;
-}
-
-function toggleEditMode() {
-  editMode = !editMode;
-  const btn = document.getElementById('editModeBtn');
-  const hint = document.getElementById('editHint');
-  if (editMode) { btn.classList.add('active'); btn.textContent = '✏️ Режим редактирования (вкл)'; hint.textContent = '— нажимайте ✏️ на любом пункте'; }
-  else { btn.classList.remove('active'); btn.textContent = '✏️ Режим редактирования'; hint.textContent = ''; }
-  renderTree();
-}
-
-// ==================== КОД-СЕКЦИЯ ====================
-function toggleCodeSection() {
-  const content = document.getElementById('codeContent');
-  const btn = document.getElementById('codeToggleBtn');
-  const expanded = content.classList.contains('expanded');
-  if (expanded) {
-    content.classList.remove('expanded');
-    btn.classList.remove('open');
-  } else {
-    content.classList.add('expanded');
-    btn.classList.add('open');
-    document.getElementById('codePre').textContent = document.documentElement.outerHTML;
-  }
-}
-
-function copyCode() {
-  const code = document.documentElement.outerHTML;
-  navigator.clipboard.writeText(code).then(() => {
-    const btn = document.getElementById('copyBtn');
-    btn.textContent = '✓ Скопировано!';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = '📋 Копировать'; btn.classList.remove('copied'); }, 2000);
-  });
-}
-
-// ==================== ИНИЦИАЛИЗАЦИЯ ====================
-renderTree();
-</script>
 </body>
 </html>
